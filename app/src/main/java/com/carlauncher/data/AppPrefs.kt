@@ -37,6 +37,8 @@ class AppPrefs(context: Context) {
     val barEnabled get() = sp.getBoolean(BAR_ENABLED, true)
     val barAtTop get() = sp.getString(BAR_POSITION, "bottom") == "top"
     val barHeightDp get() = sp.getInt(BAR_HEIGHT, 64)
+    /** Hide the firmware's top bar while the control bar is showing at the bottom. */
+    val hideSystemBar get() = sp.getBoolean(HIDE_SYSTEM_BAR, true)
 
     val navApp get() = sp.getString(NAV_APP, null).orEmpty().ifEmpty { MAPS }
     val musicApp get() = sp.getString(MUSIC_APP, null).orEmpty().ifEmpty { SPOTIFY }
@@ -67,6 +69,7 @@ class AppPrefs(context: Context) {
         const val BAR_ENABLED = "bar_enabled"
         const val BAR_POSITION = "bar_position"
         const val BAR_HEIGHT = "bar_height"
+        const val HIDE_SYSTEM_BAR = "hide_system_bar"
         const val NAV_APP = "nav_app"
         const val MUSIC_APP = "music_app"
         const val CARPLAY_APP = "carplay_app"

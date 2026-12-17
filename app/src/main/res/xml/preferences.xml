@@ -66,6 +66,12 @@
             app:key="bar_position"
             app:title="Control bar position"
             app:useSimpleSummaryProvider="true" />
+        <SwitchPreferenceCompat
+            app:defaultValue="true"
+            app:iconSpaceReserved="false"
+            app:key="hide_system_bar"
+            app:summary="Make the control bar the only navigation bar. The original bar comes back whenever the control bar is off. Needs the secure-settings grant."
+            app:title="Hide the original top bar" />
         <SeekBarPreference
             android:max="80"
             app:defaultValue="64"

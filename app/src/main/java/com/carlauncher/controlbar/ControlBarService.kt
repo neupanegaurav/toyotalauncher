@@ -8,8 +8,10 @@ import android.os.Handler
 import android.os.Looper
 import android.util.TypedValue
 import android.view.ContextThemeWrapper
+import android.view.GestureDetector
 import android.view.Gravity
 import android.view.LayoutInflater
+import android.view.MotionEvent
 import android.view.View
 import android.view.WindowManager
 import android.view.accessibility.AccessibilityEvent
@@ -62,6 +64,13 @@ class ControlBarService : AccessibilityService() {
             combine(app.vehicle.state, foreground, app.prefs.changes) { vehicle, pkg, _ -> shouldShow(vehicle, pkg) }
                 .distinctUntilChanged()
                 .collect { setBarAttached(it) }
+        }
+        scope.launch {
+            // The firmware's top bar is hidden only while our bar is actually on screen at the bottom,
+            // so there is always some way to navigate.
+            combine(_visible, app.prefs.changes) { visible, _ ->
+                visible && !app.prefs.barAtTop && app.prefs.hideSystemBar
+            }.distinctUntilChanged().collect { SystemBarPolicy.apply(this@ControlBarService, it) }
         }
         scope.launch {
             app.prefs.changes.map { app.prefs.barAtTop to app.prefs.barHeightDp }
@@ -133,11 +142,31 @@ class ControlBarService : AccessibilityService() {
 
         val day = bar.findViewById<View>(R.id.barDay)
         val night = bar.findViewById<View>(R.id.barNight)
-        day.setOnClickListener { app.prefs.themeMode = ThemeMode.DAY }
-        night.setOnClickListener { app.prefs.themeMode = ThemeMode.NIGHT }
-        val openPanel = View.OnLongClickListener { showPanel(); true }
-        day.setOnLongClickListener(openPanel)
-        night.setOnLongClickListener(openPanel)
+        // Single tap: switch theme. Double tap or long press: brightness panel.
+        // A single tap waits ~300 ms to make sure it isn't the first half of a double tap.
+        for ((view, mode) in listOf(day to ThemeMode.DAY, night to ThemeMode.NIGHT)) {
+            val detector = GestureDetector(this, object : GestureDetector.SimpleOnGestureListener() {
+                override fun onDown(e: MotionEvent) = true
+                override fun onSingleTapConfirmed(e: MotionEvent): Boolean {
+                    app.prefs.themeMode = mode
+                    return true
+                }
+                override fun onDoubleTap(e: MotionEvent): Boolean {
+                    showPanel()
+                    return true
+                }
+                override fun onLongPress(e: MotionEvent) {
+                    showPanel()
+                }
+            })
+            view.setOnTouchListener { v, event ->
+                when (event.actionMasked) {
+                    MotionEvent.ACTION_DOWN -> v.isPressed = true
+                    MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> v.isPressed = false
+                }
+                detector.onTouchEvent(event)
+            }
+        }
 
         bar.findViewById<View>(R.id.barBack).setOnClickListener { performGlobalAction(GLOBAL_ACTION_BACK) }
         bar.findViewById<View>(R.id.barHome).setOnClickListener { performGlobalAction(GLOBAL_ACTION_HOME) }
@@ -265,6 +294,8 @@ class ControlBarService : AccessibilityService() {
         if (barAttached) wm.removeView(bar)
         barAttached = false
         scope.cancel()
+        // Never leave the device without a navigation bar.
+        SystemBarPolicy.apply(this, hide = false)
         super.onDestroy()
     }
 
