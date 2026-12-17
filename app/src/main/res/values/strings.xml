@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">C-HR Launcher</string>
-    <string name="settings">Launcher settings</string>
+    <string name="settings">Settings</string>
     <string name="control_bar_name">C-HR control bar</string>
     <string name="control_bar_description">Shows the permanent volume, media, brightness and navigation bar at the edge of the screen, and provides its Back, Home and Recents buttons. It only watches which app is on screen so it can hide itself over the reversing camera and permission screens. It does not read screen content.</string>
     <string name="lights_on">Lights on</string>

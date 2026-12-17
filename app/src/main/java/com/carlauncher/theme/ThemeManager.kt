@@ -1,5 +1,8 @@
 package com.carlauncher.theme
 
+import android.app.UiModeManager
+import android.content.Context
+import android.util.Log
 import androidx.appcompat.app.AppCompatDelegate
 import com.carlauncher.data.AppPrefs
 import com.carlauncher.data.WeatherState
@@ -20,6 +23,7 @@ import java.util.Calendar
  * so a manual brightness choice survives a launcher restart.
  */
 class ThemeManager(
+    private val context: Context,
     private val prefs: AppPrefs,
     private val vehicle: StateFlow<VehicleState>,
     private val weather: StateFlow<WeatherState>,
@@ -64,5 +68,22 @@ class ThemeManager(
     private fun applyUiMode(night: Boolean) {
         val mode = if (night) AppCompatDelegate.MODE_NIGHT_YES else AppCompatDelegate.MODE_NIGHT_NO
         if (AppCompatDelegate.getDefaultNightMode() != mode) AppCompatDelegate.setDefaultNightMode(mode)
+        if (prefs.systemDarkFollowsTheme) applySystemNightMode(night)
+    }
+
+    /**
+     * Makes Android's own dark theme (Settings, dialogs, Google apps) follow the launcher theme.
+     * Android 10 refuses this while the framework's day/night lock is on; the C-HR system overlay
+     * turns that lock off. If it's refused, the launcher theme still works on its own.
+     */
+    private fun applySystemNightMode(night: Boolean) {
+        val ui = context.getSystemService(UiModeManager::class.java) ?: return
+        val wanted = if (night) UiModeManager.MODE_NIGHT_YES else UiModeManager.MODE_NIGHT_NO
+        if (ui.nightMode == wanted) return
+        try {
+            ui.nightMode = wanted
+        } catch (e: SecurityException) {
+            Log.w("ThemeManager", "System night mode refused", e)
+        }
     }
 }

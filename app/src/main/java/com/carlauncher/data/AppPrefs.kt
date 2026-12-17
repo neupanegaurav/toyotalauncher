@@ -39,6 +39,8 @@ class AppPrefs(context: Context) {
     val barHeightDp get() = sp.getInt(BAR_HEIGHT, 64)
     /** Hide the firmware's top bar while the control bar is showing at the bottom. */
     val hideSystemBar get() = sp.getBoolean(HIDE_SYSTEM_BAR, true)
+    /** Switch Android's own dark theme together with the launcher's day/night. */
+    val systemDarkFollowsTheme get() = sp.getBoolean(SYSTEM_DARK_FOLLOWS_THEME, true)
 
     val navApp get() = sp.getString(NAV_APP, null).orEmpty().ifEmpty { MAPS }
     val musicApp get() = sp.getString(MUSIC_APP, null).orEmpty().ifEmpty { SPOTIFY }
@@ -70,6 +72,7 @@ class AppPrefs(context: Context) {
         const val BAR_POSITION = "bar_position"
         const val BAR_HEIGHT = "bar_height"
         const val HIDE_SYSTEM_BAR = "hide_system_bar"
+        const val SYSTEM_DARK_FOLLOWS_THEME = "system_dark_follows_theme"
         const val NAV_APP = "nav_app"
         const val MUSIC_APP = "music_app"
         const val CARPLAY_APP = "carplay_app"

@@ -13,4 +13,8 @@
     <color name="slider_track">#3A4659</color>
     <color name="slider_fill">#0A84FF</color>
     <color name="sun">#F5B301</color>
+    <color name="surface">#222B3B</color>
+    <color name="surface_variant">#2A3446</color>
+    <color name="accent">#0A84FF</color>
+    <color name="selected_bg">#330A84FF</color>
 </resources>

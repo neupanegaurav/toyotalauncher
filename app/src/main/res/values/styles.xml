@@ -5,6 +5,30 @@
         <item name="android:windowBackground">@color/bg</item>
         <item name="colorPrimary">@color/slider_fill</item>
         <item name="colorAccent">@color/slider_fill</item>
+        <!-- Larger list text for settings, readable at arm's length -->
+        <item name="android:textAppearanceListItem">@style/ListTitle</item>
+        <item name="android:textAppearanceListItemSecondary">@style/ListSummary</item>
+        <item name="android:textAppearanceListItemSmall">@style/ListTitle</item>
+        <item name="materialAlertDialogTheme">@style/CarDialog</item>
+        <item name="alertDialogTheme">@style/CarDialog</item>
+    </style>
+
+    <style name="ListTitle" parent="TextAppearance.AppCompat.Subhead">
+        <item name="android:textSize">19sp</item>
+        <item name="android:textColor">@color/text_primary</item>
+    </style>
+
+    <style name="ListSummary" parent="TextAppearance.AppCompat.Body1">
+        <item name="android:textSize">15sp</item>
+        <item name="android:textColor">@color/text_secondary</item>
+    </style>
+
+    <!-- Rounded, roomy dialogs for list pickers -->
+    <style name="CarDialog" parent="ThemeOverlay.MaterialComponents.Dialog.Alert">
+        <item name="colorPrimary">@color/accent</item>
+        <item name="colorAccent">@color/accent</item>
+        <item name="android:windowBackground">@drawable/card_bg</item>
+        <item name="android:textAppearanceListItemSmall">@style/ListTitle</item>
     </style>
 
     <style name="VDivider">

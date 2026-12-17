@@ -35,7 +35,7 @@ class CarLauncherApp : Application() {
         brightness = BrightnessController(this, prefs)
         media = MediaRepository(this, audio).also { it.start() }
         weather = WeatherRepository(this, prefs, appScope).also { it.start() }
-        theme = ThemeManager(prefs, vehicle.state, weather.state, brightness, appScope).also { it.start() }
+        theme = ThemeManager(this, prefs, vehicle.state, weather.state, brightness, appScope).also { it.start() }
         if (prefs.barEnabled) ControlBarEnabler.ensureEnabled(this)
     }
 }

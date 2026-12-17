@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  C-HR system theme: a framework overlay that restyles stock Android screens (Settings, dialogs,
+  Google apps) to match the launcher. Needs root to install into /product/overlay.
+  See install.sh / uninstall.sh. Static overlay: always on. Remove with uninstall.sh
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.carlauncher.theme"
+    android:versionCode="2"
+    android:versionName="1.0">
+    <uses-sdk android:minSdkVersion="29" android:targetSdkVersion="29" />
+    <overlay android:targetPackage="android" android:priority="200" android:isStatic="true" />
+    <application android:hasCode="false" android:label="C-HR system theme" />
+</manifest>

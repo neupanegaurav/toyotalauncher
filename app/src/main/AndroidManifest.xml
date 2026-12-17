@@ -47,7 +47,8 @@
         <activity
             android:name=".ui.AppsActivity"
             android:exported="false"
-            android:screenOrientation="landscape" />
+            android:screenOrientation="landscape"
+            android:windowSoftInputMode="stateHidden|adjustNothing" />
 
         <activity
             android:name=".ui.SettingsActivity"

@@ -4,10 +4,14 @@ import android.Manifest
 import android.app.ActivityManager
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.graphics.Typeface
 import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
+import android.view.Gravity
 import android.view.View
+import android.widget.LinearLayout
+import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
@@ -27,15 +31,87 @@ import kotlinx.coroutines.launch
 import java.text.DateFormat
 import java.util.Date
 
+/** Two-pane settings: a category rail on the left, the selected category on a card on the right. */
 class SettingsActivity : AppCompatActivity() {
+
+    private data class Category(val key: String, val title: String, val icon: Int)
+
+    private val categories = listOf(
+        Category("cat_appearance", "Appearance", R.drawable.ic_palette),
+        Category("cat_display", "Display", R.drawable.ic_brightness),
+        Category("cat_bar", "Control bar", R.drawable.ic_dock),
+        Category("cat_audio", "Audio", R.drawable.ic_volume),
+        Category("cat_apps", "Applications", R.drawable.ic_apps),
+        Category("cat_vehicle", "Vehicle", R.drawable.ic_car),
+        Category("cat_system", "System", R.drawable.ic_info),
+    )
+    private val railItems = mutableListOf<TextView>()
+    private var current = 0
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_settings)
         findViewById<View>(R.id.btnBack).setOnClickListener { finish() }
         bottomInsetForControlBar(findViewById(R.id.settingsRoot))
-        if (savedInstanceState == null) {
-            supportFragmentManager.beginTransaction().replace(R.id.settingsContainer, SettingsFragment()).commit()
+        buildRail()
+        current = savedInstanceState?.getInt(STATE_CATEGORY) ?: 0
+        select(current, replaceFragment = savedInstanceState == null)
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putInt(STATE_CATEGORY, current)
+    }
+
+    private fun buildRail() {
+        val rail = findViewById<LinearLayout>(R.id.rail)
+        val dp = resources.displayMetrics.density
+        categories.forEachIndexed { index, cat ->
+            val item = TextView(this).apply {
+                text = cat.title
+                textSize = 18f
+                setTextColor(ContextCompat.getColor(context, R.color.text_primary))
+                gravity = Gravity.CENTER_VERTICAL
+                setPadding((16 * dp).toInt(), 0, (12 * dp).toInt(), 0)
+                compoundDrawablePadding = (16 * dp).toInt()
+                val icon = ContextCompat.getDrawable(context, cat.icon)!!.mutate()
+                icon.setBounds(0, 0, (24 * dp).toInt(), (24 * dp).toInt())
+                setCompoundDrawables(icon, null, null, null)
+                setBackgroundResource(R.drawable.rail_item_bg)
+                isClickable = true
+                setOnClickListener { select(index, replaceFragment = true) }
+            }
+            rail.addView(item, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, (54 * dp).toInt())
+                .apply { bottomMargin = (4 * dp).toInt() })
+            railItems += item
         }
+    }
+
+    private fun select(index: Int, replaceFragment: Boolean) {
+        current = index
+        val accent = ContextCompat.getColor(this, R.color.accent)
+        val normal = ContextCompat.getColor(this, R.color.text_primary)
+        railItems.forEachIndexed { i, item ->
+            val on = i == index
+            item.isSelected = on
+            item.setTextColor(if (on) accent else normal)
+            item.typeface = if (on) Typeface.create("sans-serif-medium", Typeface.NORMAL) else Typeface.DEFAULT
+            item.compoundDrawables[0]?.setTint(if (on) accent else normal)
+        }
+        findViewById<TextView>(R.id.categoryTitle).text = categories[index].title
+        if (replaceFragment) {
+            val fragment = SettingsFragment().apply {
+                arguments = Bundle().apply { putString(PreferenceFragmentCompat.ARG_PREFERENCE_ROOT, categories[index].key) }
+            }
+            supportFragmentManager.beginTransaction()
+                .setCustomAnimations(android.R.anim.fade_in, android.R.anim.fade_out)
+                .replace(R.id.settingsContainer, fragment)
+                .commit()
+        }
+    }
+
+    companion object {
+        private const val STATE_CATEGORY = "category"
     }
 }
 
@@ -46,8 +122,8 @@ class SettingsFragment : PreferenceFragmentCompat() {
         val ctx = requireContext()
         val app = ctx.app
 
-        // App pickers: "" means the built-in default for that slot.
-        val apps = installedApps()
+        // App pickers: "" means the built-in default for that slot. Only the Applications page has them.
+        val apps = if (findPreference<Preference>(AppPrefs.NAV_APP) != null) installedApps() else emptyList()
         fun fillAppList(key: String, defaultLabel: String) {
             findPreference<ListPreference>(key)?.apply {
                 entries = (listOf(defaultLabel) + apps.map { it.first }).toTypedArray()
