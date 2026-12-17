@@ -9,3 +9,4 @@ local.properties
 captures/
 overlay/
 system-theme/out/
+gradle/wrapper/*.zip
