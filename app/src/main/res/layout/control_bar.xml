@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Permanent system-wide control bar. Always black, independent of the day/night theme. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#000000"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="14dp"
+    android:paddingEnd="14dp">
+
+    <!-- Audio -->
+    <ImageView
+        android:id="@+id/barMute"
+        style="@style/BarButton"
+        android:contentDescription="Mute"
+        android:src="@drawable/bar_mute" />
+
+    <SeekBar
+        android:id="@+id/barVolume"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:maxHeight="6dp"
+        android:minHeight="6dp"
+        android:paddingStart="14dp"
+        android:paddingEnd="14dp"
+        android:progressDrawable="@drawable/bar_seek_track"
+        android:splitTrack="false"
+        android:thumb="@drawable/bar_seek_thumb" />
+
+    <ImageView
+        android:id="@+id/barVolumeUp"
+        style="@style/BarButton"
+        android:contentDescription="Volume up"
+        android:src="@drawable/bar_volume" />
+
+    <View style="@style/BarDivider" />
+
+    <!-- Media -->
+    <ImageView
+        android:id="@+id/barPrev"
+        style="@style/BarButton"
+        android:contentDescription="Previous track"
+        android:src="@drawable/bar_prev" />
+
+    <ImageView
+        android:id="@+id/barPlay"
+        android:layout_width="46dp"
+        android:layout_height="46dp"
+        android:layout_marginStart="10dp"
+        android:layout_marginEnd="10dp"
+        android:background="@drawable/bar_play_bg"
+        android:contentDescription="Play or pause"
+        android:padding="11dp"
+        android:src="@drawable/bar_play" />
+
+    <ImageView
+        android:id="@+id/barNext"
+        style="@style/BarButton"
+        android:contentDescription="Next track"
+        android:src="@drawable/bar_next" />
+
+    <View style="@style/BarDivider" />
+
+    <!-- Display: tap sun/moon to choose, long-press for brightness -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="44dp"
+        android:background="@drawable/bar_toggle_bg"
+        android:orientation="horizontal"
+        android:padding="3dp">
+
+        <ImageView
+            android:id="@+id/barDay"
+            android:layout_width="54dp"
+            android:layout_height="match_parent"
+            android:contentDescription="Day mode. Long press for brightness"
+            android:padding="8dp"
+            android:src="@drawable/bar_sun" />
+
+        <ImageView
+            android:id="@+id/barNight"
+            android:layout_width="54dp"
+            android:layout_height="match_parent"
+            android:contentDescription="Night mode. Long press for brightness"
+            android:padding="9dp"
+            android:src="@drawable/bar_moon" />
+    </LinearLayout>
+
+    <View style="@style/BarDivider" />
+
+    <!-- Navigation -->
+    <ImageView
+        android:id="@+id/barBack"
+        style="@style/BarButton"
+        android:contentDescription="Back"
+        android:src="@drawable/bar_back" />
+
+    <ImageView
+        android:id="@+id/barHome"
+        style="@style/BarButton"
+        android:layout_marginStart="6dp"
+        android:contentDescription="Home"
+        android:src="@drawable/bar_home" />
+
+    <ImageView
+        android:id="@+id/barRecents"
+        style="@style/BarButton"
+        android:layout_marginStart="6dp"
+        android:contentDescription="Recent apps"
+        android:src="@drawable/bar_recents" />
+
+    <ImageView
+        android:id="@+id/barNavigate"
+        style="@style/BarButton"
+        android:layout_marginStart="6dp"
+        android:contentDescription="Open navigation"
+        android:src="@drawable/bar_navigate" />
+</LinearLayout>

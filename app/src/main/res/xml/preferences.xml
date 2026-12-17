@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <PreferenceCategory app:iconSpaceReserved="false" app:title="Appearance">
+        <ListPreference
+            app:defaultValue="auto_headlights"
+            app:entries="@array/theme_mode_names"
+            app:entryValues="@array/theme_mode_values"
+            app:iconSpaceReserved="false"
+            app:key="theme_mode"
+            app:title="Day / night"
+            app:useSimpleSummaryProvider="true" />
+        <ListPreference
+            app:defaultValue="0.5"
+            app:entries="@array/animation_names"
+            app:entryValues="@array/animation_values"
+            app:iconSpaceReserved="false"
+            app:key="animation_scale"
+            app:title="Animation speed (system-wide)"
+            app:useSimpleSummaryProvider="true" />
+    </PreferenceCategory>
+
+    <PreferenceCategory app:iconSpaceReserved="false" app:title="Display">
+        <SwitchPreferenceCompat
+            app:defaultValue="true"
+            app:iconSpaceReserved="false"
+            app:key="brightness_follows_theme"
+            app:summary="Fade to the day or night level when the theme switches"
+            app:title="Brightness follows day/night" />
+        <SeekBarPreference
+            android:max="100"
+            app:defaultValue="100"
+            app:iconSpaceReserved="false"
+            app:key="day_brightness"
+            app:min="5"
+            app:showSeekBarValue="true"
+            app:title="Day brightness (%)" />
+        <SeekBarPreference
+            android:max="100"
+            app:defaultValue="40"
+            app:iconSpaceReserved="false"
+            app:key="night_brightness"
+            app:min="5"
+            app:showSeekBarValue="true"
+            app:title="Night brightness (%)" />
+        <SeekBarPreference
+            android:max="60"
+            app:defaultValue="10"
+            app:iconSpaceReserved="false"
+            app:key="min_brightness"
+            app:min="1"
+            app:showSeekBarValue="true"
+            app:summary="The lowest level any brightness control can set"
+            app:title="Lowest allowed brightness (%)" />
+        <SwitchPreferenceCompat
+            app:defaultValue="true"
+            app:iconSpaceReserved="false"
+            app:key="bar_enabled"
+            app:title="Show the control bar" />
+        <ListPreference
+            app:defaultValue="bottom"
+            app:entries="@array/bar_position_names"
+            app:entryValues="@array/bar_position_values"
+            app:iconSpaceReserved="false"
+            app:key="bar_position"
+            app:title="Control bar position"
+            app:useSimpleSummaryProvider="true" />
+        <SeekBarPreference
+            android:max="80"
+            app:defaultValue="64"
+            app:iconSpaceReserved="false"
+            app:key="bar_height"
+            app:min="48"
+            app:showSeekBarValue="true"
+            app:title="Control bar height at the bottom (dp)" />
+    </PreferenceCategory>
+
+    <PreferenceCategory app:iconSpaceReserved="false" app:title="Audio">
+        <SwitchPreferenceCompat
+            app:defaultValue="false"
+            app:iconSpaceReserved="false"
+            app:key="startup_volume_enabled"
+            app:title="Set a fixed volume at startup" />
+        <SeekBarPreference
+            android:max="100"
+            app:defaultValue="40"
+            app:iconSpaceReserved="false"
+            app:key="startup_volume"
+            app:showSeekBarValue="true"
+            app:title="Startup volume (%)" />
+        <SeekBarPreference
+            android:max="100"
+            app:defaultValue="70"
+            app:iconSpaceReserved="false"
+            app:key="max_startup_volume"
+            app:showSeekBarValue="true"
+            app:summary="If the volume is higher than this at startup, it is turned down"
+            app:title="Maximum startup volume (%)" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        app:iconSpaceReserved="false"
+        app:key="apps_category"
+        app:title="Applications">
+        <ListPreference app:iconSpaceReserved="false" app:key="nav_app" app:title="Navigation app" app:useSimpleSummaryProvider="true" />
+        <ListPreference app:iconSpaceReserved="false" app:key="music_app" app:title="Music app" app:useSimpleSummaryProvider="true" />
+        <ListPreference app:iconSpaceReserved="false" app:key="carplay_app" app:title="CarPlay app" app:useSimpleSummaryProvider="true" />
+        <ListPreference app:iconSpaceReserved="false" app:key="shortcut_0" app:title="Shortcut 1 (CarPlay)" app:useSimpleSummaryProvider="true" />
+        <ListPreference app:iconSpaceReserved="false" app:key="shortcut_1" app:title="Shortcut 2 (Bluetooth)" app:useSimpleSummaryProvider="true" />
+        <ListPreference app:iconSpaceReserved="false" app:key="shortcut_2" app:title="Shortcut 3 (Music)" app:useSimpleSummaryProvider="true" />
+        <ListPreference app:iconSpaceReserved="false" app:key="shortcut_3" app:title="Shortcut 4 (Radio)" app:useSimpleSummaryProvider="true" />
+        <ListPreference app:iconSpaceReserved="false" app:key="shortcut_4" app:title="Shortcut 5 (Apps)" app:useSimpleSummaryProvider="true" />
+        <ListPreference app:iconSpaceReserved="false" app:key="shortcut_5" app:title="Shortcut 6 (Settings)" app:useSimpleSummaryProvider="true" />
+    </PreferenceCategory>
+
+    <PreferenceCategory app:iconSpaceReserved="false" app:title="Vehicle">
+        <ListPreference
+            app:defaultValue="nwd"
+            app:entries="@array/vehicle_source_names"
+            app:entryValues="@array/vehicle_source_values"
+            app:iconSpaceReserved="false"
+            app:key="vehicle_source"
+            app:title="Vehicle data source"
+            app:useSimpleSummaryProvider="true" />
+        <Preference app:iconSpaceReserved="false" app:key="vehicle_status" app:title="Live vehicle signals" />
+        <Preference app:iconSpaceReserved="false" app:key="last_key" app:title="Last steering wheel / panel button" />
+        <Preference
+            app:iconSpaceReserved="false"
+            app:key="swc_learn"
+            app:summary="Reassign steering wheel buttons using the head unit's own learning screen"
+            app:title="Steering wheel learning (firmware)" />
+    </PreferenceCategory>
+
+    <PreferenceCategory app:iconSpaceReserved="false" app:title="System">
+        <Preference app:iconSpaceReserved="false" app:key="permissions" app:title="Permissions" />
+        <Preference app:iconSpaceReserved="false" app:key="hardware" app:title="Hardware" />
+        <Preference app:iconSpaceReserved="false" app:key="android_settings" app:title="Android settings" />
+        <Preference
+            app:iconSpaceReserved="false"
+            app:key="restore_launcher"
+            app:summary="Choose the original head unit launcher as the Home app"
+            app:title="Restore original launcher" />
+        <Preference app:iconSpaceReserved="false" app:key="restart" app:title="Restart launcher" />
+        <Preference app:iconSpaceReserved="false" app:key="version" app:title="Version" />
+    </PreferenceCategory>
+</PreferenceScreen>

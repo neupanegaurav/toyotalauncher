@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#192130</color>
+    <color name="text_primary">#FFFFFF</color>
+    <color name="text_secondary">#C3CAD6</color>
+    <color name="icon_primary">#FFFFFF</color>
+    <color name="divider">#2F3B4E</color>
+    <color name="divider_strong">#6B778A</color>
+    <color name="pill_bg">#E6252F40</color>
+    <color name="pill_stroke">#59FFFFFF</color>
+    <color name="map_placeholder">#222B38</color>
+    <color name="slider_bar_bg">#222C3C</color>
+    <color name="slider_track">#3A4659</color>
+    <color name="slider_fill">#0A84FF</color>
+    <color name="sun">#F5B301</color>
+</resources>

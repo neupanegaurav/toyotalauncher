@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="theme_mode_names">
+        <item>Automatic — headlights</item>
+        <item>Automatic — sunrise/sunset</item>
+        <item>Always day</item>
+        <item>Always night</item>
+    </string-array>
+    <string-array name="theme_mode_values">
+        <item>auto_headlights</item>
+        <item>auto_sun</item>
+        <item>day</item>
+        <item>night</item>
+    </string-array>
+
+    <string-array name="animation_names">
+        <item>Off (instant)</item>
+        <item>Fast (0.5×)</item>
+        <item>Normal (1×)</item>
+    </string-array>
+    <string-array name="animation_values">
+        <item>0</item>
+        <item>0.5</item>
+        <item>1</item>
+    </string-array>
+
+    <string-array name="bar_position_names">
+        <item>Bottom — over the bottom edge of apps</item>
+        <item>Top — replaces the firmware status bar (covers nothing)</item>
+    </string-array>
+    <string-array name="bar_position_values">
+        <item>bottom</item>
+        <item>top</item>
+    </string-array>
+
+    <string-array name="vehicle_source_names">
+        <item>Head unit (live)</item>
+        <item>Demo data (not real — for testing)</item>
+    </string-array>
+    <string-array name="vehicle_source_values">
+        <item>nwd</item>
+        <item>demo</item>
+    </string-array>
+</resources>
