@@ -21,6 +21,7 @@ Everything here uses standard Android APIs or firmware settings that the firmwar
 | Secure settings (animation scale, self-enable bar) | `pm grant com.carlauncher android.permission.WRITE_SECURE_SETTINGS` | `pm revoke …` |
 | Control bar | `settings put secure enabled_accessibility_services com.carlauncher/com.carlauncher.controlbar.ControlBarService` + `settings put secure accessibility_enabled 1` | `settings put secure enabled_accessibility_services null` |
 | Survive NWD background killer | `settings put system whitelist_packagename com.carlauncher` | `settings delete system whitelist_packagename` |
+| Hide firmware top bar (set by the app itself while the control bar shows at the bottom) | `settings put global policy_control immersive.status=*` | `settings put global policy_control null` (the app also clears it whenever the bar goes away) |
 | Default home | `cmd package set-home-activity com.carlauncher/.ui.MainActivity` | `cmd package set-home-activity com.android.launcher/com.android.launcher2.Launcher` |
 
 ## Why the control bar is an accessibility overlay
@@ -34,6 +35,17 @@ Everything here uses standard Android APIs or firmware settings that the firmwar
 1. **Background killer.** `NwdBackgroundManagerService` (`dumpsys nwdbackground`) stops background services of apps not on its whitelist, so the accessibility service was never bound. Its built-in list covers NWD, Google, ZLink and similar apps. It also reads extra packages from `Settings.System whitelist_packagename` (comma-separated). Adding `com.carlauncher` there fixed binding.
 2. **Disabled on update.** Reinstalling the APK clears it from `enabled_accessibility_services`. With `WRITE_SECURE_SETTINGS` granted, `ControlBarEnabler` puts it back on app start, boot, and `MY_PACKAGE_REPLACED`.
 3. **No reserved area.** `wm overscan 0,0,0,64` is ignored. So, as in the mockup, a bottom bar floats over the bottom 64 dp of other apps. The launcher's own screens pad themselves. *Settings → Appearance → Control bar position → Top* places it exactly over the firmware status bar instead, which covers nothing.
+
+### Making the bar "the" system navigation bar: what was tried
+
+| Approach | Result |
+|---|---|
+| Platform-signed app registering a real `TYPE_NAVIGATION_BAR` | Not possible: firmware says `test-keys`, but its platform cert (SHA-1 `b6a1684c…`) is **not** the public AOSP test key (`27196e38…`) |
+| Framework overlay enabling `config_showNavigationBar` at 64 dp | Rejected: Android 10 refuses unsigned framework overlays, and this framework declares no `<overlayable>` groups |
+| `wm overscan` to reserve the strip | Ignored by this firmware |
+| Hide firmware top bar via `policy_control immersive.status=*`, bar floats at bottom | **Works.** This is what's used (Settings → Appearance → Hide the original top bar) |
+
+So the control bar is the only navigation bar, always at the bottom, but apps still draw under its 64 dp. Reserving real space needs root or a rebuilt SystemUI/firmware, which hasn't been approved.
 
 ## Safety hiding
 
