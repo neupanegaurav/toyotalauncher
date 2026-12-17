@@ -282,7 +282,22 @@ class ControlBarService : AccessibilityService() {
         if (event.eventType != AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) return
         val pkg = event.packageName?.toString() ?: return
         if (pkg in TRANSIENT_PACKAGES) return
+        // The NWD firmware launches its stock launcher explicitly during boot, bypassing the default
+        // home. Shortly after boot, send it Home once so the user's chosen launcher (this one) shows.
+        if (pkg == STOCK_LAUNCHER && !bootHomeFixed &&
+            android.os.SystemClock.elapsedRealtime() < BOOT_WINDOW_MS && isDefaultHome()
+        ) {
+            bootHomeFixed = true
+            handler.postDelayed({ performGlobalAction(GLOBAL_ACTION_HOME) }, 1500)
+        }
         foreground.value = pkg
+    }
+
+    private var bootHomeFixed = false
+
+    private fun isDefaultHome(): Boolean {
+        val home = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
+        return packageManager.resolveActivity(home, 0)?.activityInfo?.packageName == packageName
     }
 
     override fun onInterrupt() {}
@@ -331,6 +346,9 @@ class ControlBarService : AccessibilityService() {
         )
 
         /** Windows that are not "the app on screen" (shade, keyboard) and should be ignored. */
+        private const val STOCK_LAUNCHER = "com.android.launcher"
+        private const val BOOT_WINDOW_MS = 5 * 60_000L
+
         private val TRANSIENT_PACKAGES = setOf(
             "com.android.systemui",
             "com.google.android.inputmethod.latin",

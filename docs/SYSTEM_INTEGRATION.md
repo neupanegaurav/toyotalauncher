@@ -45,6 +45,18 @@ Everything here uses standard Android APIs or firmware settings that the firmwar
 | `wm overscan` to reserve the strip | Ignored by this firmware |
 | Hide firmware top bar via `policy_control immersive.status=*`, bar floats at bottom | **Works.** This is what's used (Settings → Appearance → Hide the original top bar) |
 
+With root (spare unit, approved 18 Dec 2026; adb already runs as uid 0 with SELinux permissive, `ro.secure=0`, so nothing was flashed):
+
+| Approach | Result |
+|---|---|
+| Bottom display cutout via a preinstalled overlay in `/product/overlay` | Not installed: this `WmDisplayCutout` only computes left/right insets on a landscape-native panel, so a bottom band would squeeze apps from both sides |
+| NWD's own `/data/nwdappconfig/app/NavigationBar.xml` (`orientation="bottom"`) | Parsed by `com.nwd.app.NwdNaviBarManager`, but nothing in this build uses it (the `com.nwd.statusbarbottom` app isn't installed). Tried, then restored the original file (md5 `8cdc564b…`) |
+| `wm overscan` as root | Still ignored; the firmware never even writes it to `display_settings.xml` |
+
+Partition backups (boot, vbmeta ×3, misc, env) and the original `NavigationBar.xml` are in `C:\Users\nyaup\CarLauncher-device-backup`.
+
+Still left: patching `services.jar` (DisplayPolicy) or Magisk + an LSPosed hook. Both rewrite core system or boot code.
+
 So the control bar is the only navigation bar, always at the bottom, but apps still draw under its 64 dp. Reserving real space needs root or a rebuilt SystemUI/firmware, which hasn't been approved.
 
 ## Safety hiding
